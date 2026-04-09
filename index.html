@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pink Studio Tbilisi | ნეილ სალონი</title>
+  <meta name="description" content="Pink Studio Tbilisi - პროფესიონალური ნეილ სტუდია. მანიკური, პედიკური, წარბები და წამწამები. ჩუბინაშვილი 81, თბილისი." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink-light: #fff0f5;
+      --pink-soft: #ffd6e7;
+      --pink-mid: #ffb3d1;
+      --pink-main: #f78fb3;
+      --pink-deep: #e0638a;
+      --pink-dark: #c94a70;
+      --white: #ffffff;
+      --text-dark: #3a1a2a;
+      --text-mid: #6b3a4e;
+      --text-light: #b07a90;
+      --shadow: 0 8px 40px rgba(247,143,179,0.18);
+      --shadow-lg: 0 20px 60px rgba(247,143,179,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--pink-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--pink-light); }
+    ::-webkit-scrollbar-thumb { background: var(--pink-main); border-radius: 3px; }
+
+    /* ── CURSOR */
+    .cursor-glow {
+      position: fixed; width: 18px; height: 18px;
+      background: radial-gradient(circle, rgba(247,143,179,0.7), transparent);
+      border-radius: 50%; pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%); transition: transform 0.1s ease;
+    }
+
+    /* ══════════════════════════════ LANGUAGE BAR (very prominent) */
+    .lang-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1100;
+      background: linear-gradient(90deg, var(--pink-deep), var(--pink-dark));
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 20px;
+      box-shadow: 0 2px 12px rgba(201,74,112,0.3);
+    }
+    .lang-bar-label {
+      color: rgba(255,255,255,0.8); font-size: 0.78rem;
+      letter-spacing: 2px; text-transform: uppercase; margin-right: 10px;
+      font-weight: 500;
+    }
+    .lang-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 18px; border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.35);
+      background: transparent; color: rgba(255,255,255,0.85);
+      font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; letter-spacing: 1px; text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+    .lang-btn .flag { font-size: 1.2rem; line-height: 1; }
+    .lang-btn:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.7);
+      transform: translateY(-1px);
+    }
+    .lang-btn.active {
+      background: white;
+      color: var(--pink-dark);
+      border-color: white;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+
+    /* ══════════════════════════════ NAVBAR */
+    nav {
+      position: fixed; top: 42px; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 40px;
+      background: rgba(255,240,245,0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(247,143,179,0.2);
+      transition: all 0.4s ease;
+    }
+    nav.scrolled { padding: 10px 40px; box-shadow: var(--shadow); }
+    .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-logo img {
+      width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--pink-main);
+      box-shadow: 0 0 20px rgba(247,143,179,0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav-logo img:hover { transform: rotate(8deg) scale(1.08); box-shadow: 0 0 30px rgba(247,143,179,0.7); }
+    .nav-brand { display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-brand span:first-child {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600;
+      color: var(--pink-dark);
+    }
+    .nav-brand span:last-child {
+      font-size: 0.7rem; font-weight: 300; letter-spacing: 3px;
+      color: var(--text-light); text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.88rem; font-weight: 500;
+      color: var(--text-mid); letter-spacing: 1px; text-transform: uppercase;
+      position: relative; transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--pink-main), var(--pink-deep));
+      border-radius: 2px; transition: width 0.35s ease;
+    }
+    .nav-links a:hover { color: var(--pink-dark); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-book-btn {
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+      color: white; border: none; padding: 11px 26px;
+      border-radius: 50px; font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(224,99,138,0.35); transition: all 0.35s ease;
+    }
+    .nav-book-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(224,99,138,0.5); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--pink-dark); border-radius: 2px; transition: all 0.35s ease; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+    .mobile-menu {
+      display: none; position: fixed; top: 122px; left: 0; right: 0;
+      background: rgba(255,240,245,0.97); backdrop-filter: blur(20px); z-index: 999;
+      flex-direction: column; align-items: center; gap: 24px; padding: 30px 20px;
+      border-bottom: 1px solid rgba(247,143,179,0.2);
+      transform: translateY(-20px); opacity: 0; transition: all 0.35s ease;
+    }
+    .mobile-menu.open { display: flex; transform: translateY(0); opacity: 1; }
+    .mobile-menu a {
+      text-decoration: none; font-size: 1.1rem; font-weight: 500;
+      color: var(--text-mid); letter-spacing: 1.5px; text-transform: uppercase;
+    }
+
+    /* ══════════════════════════════ HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, #fff0f5 0%, #ffd6e7 40%, #ffb3d1 100%);
+      padding-top: 130px;
+    }
+    .hero-bg-circles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hero-bg-circles span {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(247,143,179,0.2), transparent);
+      animation: floatCircle 8s ease-in-out infinite;
+    }
+    .hero-bg-circles span:nth-child(1) { width: 500px; height: 500px; top: -100px; right: -100px; }
+    .hero-bg-circles span:nth-child(2) { width: 300px; height: 300px; bottom: 50px; left: -80px; animation-delay: 2s; }
+    .hero-bg-circles span:nth-child(3) { width: 200px; height: 200px; top: 40%; left: 30%; animation-delay: 4s; }
+    @keyframes floatCircle { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+    .hero-content { text-align: center; z-index: 2; max-width: 680px; padding: 0 24px; }
+    .hero-logo-wrap { position: relative; display: inline-block; margin-bottom: 32px; }
+    .hero-logo-wrap img {
+      width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+      border: 5px solid var(--white);
+      box-shadow: 0 0 0 3px var(--pink-main), 0 20px 60px rgba(247,143,179,0.4);
+      animation: heroPulse 3s ease-in-out infinite;
+    }
+    @keyframes heroPulse {
+      0%,100% { box-shadow: 0 0 0 3px var(--pink-main), 0 20px 60px rgba(247,143,179,0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(247,143,179,0.2), 0 20px 60px rgba(247,143,179,0.6); }
+    }
+    .hero-tag {
+      display: inline-block; font-size: 0.78rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--pink-deep); font-weight: 600; margin-bottom: 16px;
+      opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s 0.3s ease forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 600; line-height: 1.05;
+      color: var(--text-dark); opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.9s 0.5s ease forwards;
+    }
+    .hero-title span { color: var(--pink-deep); font-style: italic; }
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.1rem); color: var(--text-mid);
+      font-weight: 300; line-height: 1.7; margin: 20px 0 36px;
+      opacity: 0; transform: translateY(20px); animation: fadeUp 0.9s 0.7s ease forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      opacity: 0; transform: translateY(20px); animation: fadeUp 0.9s 0.9s ease forwards;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+      color: white; padding: 15px 36px; border-radius: 50px;
+      font-size: 0.92rem; font-weight: 600; letter-spacing: 0.5px;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 6px 25px rgba(224,99,138,0.4); transition: all 0.35s ease; display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(224,99,138,0.55); }
+    .btn-outline {
+      background: transparent; color: var(--pink-deep); padding: 14px 36px; border-radius: 50px;
+      font-size: 0.92rem; font-weight: 600; letter-spacing: 0.5px;
+      text-decoration: none; border: 2px solid var(--pink-main);
+      transition: all 0.35s ease; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--pink-main); color: white; transform: translateY(-3px); }
+    .scroll-hint {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0; animation: fadeIn 1s 1.4s ease forwards;
+    }
+    .scroll-hint span { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-light); }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--pink-main), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* ══════════════════════════════ GALLERY STRIP */
+    .gallery-strip { display: grid; grid-template-columns: repeat(3, 1fr); height: 380px; }
+    .gallery-strip-item { position: relative; overflow: hidden; cursor: pointer; }
+    .gallery-strip-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+    .gallery-strip-item:hover img { transform: scale(1.08); }
+    .gallery-strip-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(201,74,112,0.45), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .gallery-strip-item:hover::after { opacity: 1; }
+
+    /* ══════════════════════════════ SECTION BASE */
+    section { padding: 100px 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--pink-deep); font-weight: 600; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 600; line-height: 1.15;
+      color: var(--text-dark); margin-bottom: 18px;
+    }
+    .section-title em { color: var(--pink-deep); font-style: italic; }
+    .section-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--pink-main), var(--pink-deep));
+      border-radius: 2px; margin-bottom: 50px;
+    }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ══════════════════════════════ SERVICES */
+    #services { background: var(--white); }
+    .services-header { text-align: center; margin-bottom: 60px; }
+    .services-tabs { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 50px; }
+    .tab-btn {
+      padding: 12px 28px; border-radius: 50px; border: 2px solid var(--pink-mid);
+      background: transparent; cursor: pointer; font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem; font-weight: 600; color: var(--text-mid); letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+      border-color: transparent; color: white;
+      box-shadow: 0 6px 20px rgba(224,99,138,0.3); transform: translateY(-2px);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .menu-section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem; font-weight: 600; color: var(--pink-dark);
+      margin-bottom: 30px; text-align: center;
+    }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(135deg, #fff8fb, #fff0f5);
+      border: 1px solid rgba(247,143,179,0.2);
+      border-radius: 16px; padding: 18px 22px;
+      transition: all 0.35s ease; position: relative; overflow: hidden;
+    }
+    .menu-item::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, var(--pink-main), var(--pink-deep));
+      border-radius: 3px 0 0 3px; transform: scaleY(0); transform-origin: top;
+      transition: transform 0.35s ease;
+    }
+    .menu-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(247,143,179,0.5); }
+    .menu-item:hover::before { transform: scaleY(1); }
+    .menu-item-name { font-size: 0.92rem; font-weight: 500; color: var(--text-dark); line-height: 1.3; max-width: 70%; }
+    .menu-item-price { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--pink-deep); white-space: nowrap; }
+
+    /* ══════════════════════════════ FEATURES */
+    #about { background: var(--pink-light); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 50px; }
+    .feature-card {
+      background: var(--white); border-radius: 24px; padding: 36px 28px; text-align: center;
+      box-shadow: 0 4px 24px rgba(247,143,179,0.1); border: 1px solid rgba(247,143,179,0.15);
+      transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .feature-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--pink-main), var(--pink-deep));
+      transform: scaleX(0); transition: transform 0.4s ease;
+    }
+    .feature-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .feature-card:hover::after { transform: scaleX(1); }
+    .feature-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-soft), var(--pink-mid));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; font-size: 1.6rem;
+    }
+    .feature-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--text-dark); margin-bottom: 10px; }
+    .feature-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ══════════════════════════════ GALLERY */
+    #gallery { background: var(--white); padding-bottom: 60px; }
+    .gallery-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 50px; }
+    .mosaic-item { border-radius: 20px; overflow: hidden; position: relative; cursor: pointer; }
+    .mosaic-item:nth-child(1) { grid-column: span 2; height: 320px; }
+    .mosaic-item:nth-child(2) { height: 320px; }
+    .mosaic-item:nth-child(3) { height: 220px; }
+    .mosaic-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .mosaic-item:hover img { transform: scale(1.06); }
+    .mosaic-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(201,74,112,0.55), transparent);
+      opacity: 0; transition: opacity 0.4s; display: flex; align-items: flex-end; padding: 20px;
+    }
+    .mosaic-item:hover .mosaic-overlay { opacity: 1; }
+    .mosaic-overlay span { color: white; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+
+    /* ══════════════════════════════ CONTACT */
+    #contact { background: var(--pink-light); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .contact-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--text-dark); margin-bottom: 28px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+    .contact-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--pink-soft), var(--pink-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-item-text { font-size: 0.78rem; color: var(--text-light); margin-bottom: 4px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+    .contact-item-value { font-size: 1rem; font-weight: 600; color: var(--text-dark); }
+    .contact-item-value a { text-decoration: none; color: var(--text-dark); transition: color 0.3s; }
+    .contact-item-value a:hover { color: var(--pink-deep); }
+    .social-links { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+    .social-btn {
+      display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 50px;
+      text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: all 0.3s ease;
+    }
+    .social-btn.whatsapp { background: #25D366; color: white; }
+    .social-btn.facebook { background: #1877F2; color: white; }
+    .social-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .map-embed { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); height: 100%; min-height: 360px; border: none; width: 100%; }
+
+    /* ══════════════════════════════ BOOKING CTA */
+    #booking {
+      background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-deep) 100%);
+      padding: 100px 0; text-align: center; position: relative; overflow: hidden;
+    }
+    #booking::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    #booking .container { position: relative; z-index: 1; }
+    #booking h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 600; color: white; margin-bottom: 16px; line-height: 1.15; }
+    #booking p { color: rgba(255,255,255,0.85); font-size: 1.05rem; margin-bottom: 40px; line-height: 1.7; }
+    .booking-phone-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: white; color: var(--pink-deep);
+      padding: 18px 42px; border-radius: 50px;
+      text-decoration: none; font-size: 1.15rem; font-weight: 700;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15); transition: all 0.35s ease;
+      position: relative; overflow: hidden;
+    }
+    .booking-phone-btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+      opacity: 0; transition: opacity 0.35s;
+    }
+    .booking-phone-btn:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,0.2); color: white; }
+    .booking-phone-btn:hover::before { opacity: 1; }
+    .booking-phone-btn span { position: relative; z-index: 1; }
+    .phone-pulse {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; position: relative; z-index: 1;
+      animation: phonePulse 2s ease-in-out infinite;
+    }
+    @keyframes phonePulse {
+      0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(247,143,179,0.5); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(247,143,179,0); }
+    }
+    .booking-hint { color: rgba(255,255,255,0.7); font-size: 0.82rem; letter-spacing: 1px; margin-top: 18px; animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100% { opacity: 0.7; } 50% { opacity: 0.3; } }
+
+    /* ══════════════════════════════ 3D SCENE */
+    #three-scene { background: linear-gradient(180deg, var(--pink-soft) 0%, var(--pink-light) 100%); padding: 80px 0 0; text-align: center; }
+    #three-scene h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem,4vw,2.6rem); font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+    #three-scene p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 0; }
+    #canvas3d { width: 100%; height: 380px; display: block; }
+
+    /* ══════════════════════════════ FOOTER */
+    footer { background: var(--text-dark); padding: 50px 0 30px; color: rgba(255,255,255,0.6); text-align: center; }
+    footer .footer-logo { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 24px; }
+    footer .footer-logo img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--pink-main); }
+    footer .footer-logo span { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--pink-main); }
+    footer p { font-size: 0.82rem; line-height: 1.8; }
+    footer a { color: var(--pink-mid); text-decoration: none; }
+    footer a:hover { color: var(--pink-main); }
+
+    /* ══════════════════════════════ RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 12px 24px; }
+      .nav-links, .nav-book-btn { display: none; }
+      .hamburger { display: flex; }
+      .gallery-strip { grid-template-columns: 1fr; height: auto; }
+      .gallery-strip-item { height: 240px; }
+      .gallery-mosaic { grid-template-columns: 1fr 1fr; }
+      .mosaic-item:nth-child(1) { grid-column: span 2; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .map-embed { min-height: 280px; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 70px 0; }
+      .container { padding: 0 20px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-mosaic { grid-template-columns: 1fr; }
+      .mosaic-item:nth-child(1) { grid-column: span 1; height: 220px; }
+      .mosaic-item:nth-child(2) { height: 220px; }
+      .mosaic-item:nth-child(3) { height: 180px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .contact-grid { gap: 32px; }
+      .booking-phone-btn { padding: 16px 28px; font-size: 1rem; }
+      .lang-btn .flag { display: none; }
+      .lang-btn { padding: 5px 12px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ════════════════ LANGUAGE BAR — ძალიან თვალსაჩინო ადგილას -->
+<div class="lang-bar" id="langBar">
+  <button class="lang-btn active" data-lang="ka" id="btn-ka" title="ქართული">GE</button>
+  <button class="lang-btn" data-lang="en" id="btn-en" title="English">EN</button>
+  <button class="lang-btn" data-lang="ru" id="btn-ru" title="Русский">RU</button>
+</div>
+
+<!-- ════════════════ NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="images/pinkstudio.jpg" alt="Pink Studio Logo" />
+    <div class="nav-brand">
+      <span>Pink Studio</span>
+      <span>Tbilisi</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services" data-i18n="nav_services">სერვისები</a></li>
+    <li><a href="#gallery" data-i18n="nav_gallery">გალერეა</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">კონტაქტი</a></li>
+  </ul>
+  <a href="tel:+995579996349" class="nav-book-btn" data-i18n="nav_book">📞 დაჯავშნა</a>
+  <div class="hamburger" id="hamburger" role="button" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="mobile-link" data-i18n="nav_services">სერვისები</a>
+  <a href="#gallery" class="mobile-link" data-i18n="nav_gallery">გალერეა</a>
+  <a href="#contact" class="mobile-link" data-i18n="nav_contact">კონტაქტი</a>
+  <a href="tel:+995579996349" class="btn-primary" data-i18n="nav_book">📞 დაჯავშნა</a>
+</div>
+
+<!-- ════════════════ HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circles"><span></span><span></span><span></span></div>
+  <div class="hero-content">
+    <div class="hero-logo-wrap">
+      <img src="images/pinkstudio.jpg" alt="Pink Studio" />
+    </div>
+    <p class="hero-tag" data-i18n="hero_tag">თბილისის პრემიუმ სილამაზის სტუდია</p>
+    <h1 class="hero-title">Pink <span>Studio</span></h1>
+    <p class="hero-subtitle" data-i18n="hero_sub">ნეილ არტი, წარბები და წამწამები — სიზუსტითა და სიყვარულით.<br/>ჩუბინაშვილი 81, თბილისი.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary" data-i18n="hero_btn1">სერვისები</a>
+      <a href="tel:+995579996349" class="btn-outline" data-i18n="hero_btn2">დაგვიკავშირდით</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span data-i18n="scroll">ქვევით</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════════════ GALLERY STRIP -->
+<div class="gallery-strip">
+  <div class="gallery-strip-item"><img src="images/nails.jpg" alt="Nail Art" /></div>
+  <div class="gallery-strip-item"><img src="images/nails2.jpg" alt="Gel Polish" /></div>
+  <div class="gallery-strip-item"><img src="images/nails3.jpg" alt="Extensions" /></div>
+</div>
+
+<!-- ════════════════ SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <p class="section-label" data-i18n="services_label">ჩვენი სერვისები</p>
+      <h2 class="section-title" data-i18n="services_title">რას <em>ვთავაზობთ</em></h2>
+      <div class="section-divider" style="margin:0 auto 30px;"></div>
+    </div>
+    <div class="services-tabs reveal">
+      <button class="tab-btn active" data-tab="nails" id="tab-nails" data-i18n="tab_nails">💅 ფრჩხილები</button>
+      <button class="tab-btn" data-tab="brows" id="tab-brows" data-i18n="tab_brows">✦ წარბები</button>
+      <button class="tab-btn" data-tab="lashes" id="tab-lashes" data-i18n="tab_lashes">✦ წამწამები</button>
+    </div>
+
+    <!-- NAILS TAB -->
+    <div class="tab-content active" id="tab-content-nails">
+      <div class="menu-section-title" data-i18n="nails_title">💅 ფრჩხილების სერვისები</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_manicure">მანიკური</span><span class="menu-item-price">25₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_manicure_gel">მანიკური + ჟელე</span><span class="menu-item-price">50₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_manicure_male">მამაკაცის მანიკური</span><span class="menu-item-price">30₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_strengthen">გამაგრება</span><span class="menu-item-price">10₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_removal_our">ჩვენი ჟელეს მოხსნა</span><span class="menu-item-price" data-i18n="free">უფასო</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_removal">მოხსნა</span><span class="menu-item-price">5₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_removal_hard">რთული მოხსნა</span><span class="menu-item-price">10₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_ext_gel">ნარჩენი + ჟელე</span><span class="menu-item-price">90₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_ext_gel_max">ნარჩენი + ჟელე (Max)</span><span class="menu-item-price">100₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_pedicure">პედიკური</span><span class="menu-item-price">30₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_pedi_fingers">პედიკური (მხოლოდ თითები)</span><span class="menu-item-price">25₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_pedi_male">მამაკაცის პედიკური</span><span class="menu-item-price">40₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_pedi_gel">პედიკური + ჟელე</span><span class="menu-item-price">70₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_pedi_fin_gel">პედიკური (თითები) + ჟელე</span><span class="menu-item-price">60₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_design">1 ფრჩხილის დიზაინი</span><span class="menu-item-price">1–3₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_repair">1 ფრჩხილის შეკეთება</span><span class="menu-item-price">1–3₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_correction">ნარჩენის კორექცია</span><span class="menu-item-price">70₾</span></div>
+      </div>
+    </div>
+
+    <!-- BROWS TAB -->
+    <div class="tab-content" id="tab-content-brows">
+      <div class="menu-section-title" data-i18n="brows_title">✦ წარბების სერვისები</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_threading">კორექცია (ძაფი)</span><span class="menu-item-price">20₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_color_corr">შეღებვა + კორექცია</span><span class="menu-item-price">30₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_lam_corr">ლამინაცია + კორექცია</span><span class="menu-item-price">50₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_lam_col_corr">ლამინაცია + შეღებვა + კორექცია</span><span class="menu-item-price">60₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_zone">სახის 1 ზონა (ძაფი)</span><span class="menu-item-price">10₾</span></div>
+      </div>
+    </div>
+
+    <!-- LASHES TAB -->
+    <div class="tab-content" id="tab-content-lashes">
+      <div class="menu-section-title" data-i18n="lashes_title">✦ წამწამების სერვისები</div>
+      <div class="menu-grid">
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_lash_lam">ლამინაცია</span><span class="menu-item-price">60₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_lash_lam_col">ლამინაცია + შეღებვა</span><span class="menu-item-price">70₾</span></div>
+        <div class="menu-item"><span class="menu-item-name" data-i18n="svc_lash_col">შეღებვა</span><span class="menu-item-price">10₾</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label" data-i18n="about_label">რატომ ჩვენ</p>
+      <h2 class="section-title" data-i18n="about_title">სილამაზე <em>სიყვარულით</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal" style="transition-delay:0.1s">
+        <div class="feature-icon">💎</div>
+        <h3 data-i18n="feat1_title">პრემიუმ ხარისხი</h3>
+        <p data-i18n="feat1_desc">ვიყენებთ მხოლოდ პროფესიონალურ პროდუქტებს გრძელვადიანი შედეგისთვის.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:0.2s">
+        <div class="feature-icon">🌸</div>
+        <h3 data-i18n="feat2_title">გამოცდილი ოსტატები</h3>
+        <p data-i18n="feat2_desc">ჩვენი გუნდი სიყვარულითა და სიზუსტით მიუდგება თითოეულ სერვისს.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:0.3s">
+        <div class="feature-icon">✨</div>
+        <h3 data-i18n="feat3_title">მოდუნებული გარემო</h3>
+        <p data-i18n="feat3_desc">სტუდია შექმნილია ისე, რომ სახლივით კომფორტულად გრძნობდეთ თავს.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:0.4s">
+        <div class="feature-icon">📍</div>
+        <h3 data-i18n="feat4_title">ცენტრალური ადგილმდებარეობა</h3>
+        <p data-i18n="feat4_desc">ჩუბინაშვილი 81 — თბილისის გულში, ადვილად საპოვნელი.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-label" data-i18n="gallery_label">ჩვენი სამუშაო</p>
+      <h2 class="section-title" data-i18n="gallery_title">გალერეა <em>ჰაილაითები</em></h2>
+      <div class="section-divider" style="margin:0 auto 0;"></div>
+    </div>
+    <div class="gallery-mosaic">
+      <div class="mosaic-item"><img src="images/nails.jpg" alt="Nail Art" /><div class="mosaic-overlay"><span>Nail Art</span></div></div>
+      <div class="mosaic-item"><img src="images/nails2.jpg" alt="Gel Polish" /><div class="mosaic-overlay"><span>Gel Polish</span></div></div>
+      <div class="mosaic-item"><img src="images/nails3.jpg" alt="Extensions" /><div class="mosaic-overlay"><span>Extensions</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label" data-i18n="contact_label">გვიპოვე</p>
+      <h2 class="section-title" data-i18n="contact_title">მოგვინახულე <em>Pink Studio-ში</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <h3 data-i18n="contact_h3">დაგვიკავშირდი</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-text" data-i18n="contact_addr_label">მისამართი</div>
+            <div class="contact-item-value">
+              <a href="https://www.google.com/maps/place/%E1%83%95%E1%83%90%E1%83%A0%E1%83%93%E1%83%98%E1%83%A1%E1%83%A4%E1%83%94%E1%83%A0%E1%83%98+%E1%83%A1%E1%83%A2%E1%83%A3%E1%83%93%E1%83%98%E1%83%90+%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98/@41.7212326,44.7949018,16.75z/data=!4m10!1m2!2m1!1sPink+studio+tbilisi!3m6!1s0x40440d995aa51907:0xd79444a00c908529!8m2!3d41.7200341!4d44.7971257!15sChNQaW5rIHN0dWRpbyB0YmlsaXNpkgEKbmFpbF9zYWxvbuABAA!16s%2Fg%2F11kb8dz2sx?entry=ttu&g_ep=EgoyMDI2MDQwNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" data-i18n="contact_addr_val">ჩუბინაშვილი 81, თბილისი, საქართველო</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-item-text" data-i18n="contact_phone_label">ტელეფონი — დააჭირეთ დასარეკად</div>
+            <div class="contact-item-value"><a href="tel:+995579996349">+995 579 996 349</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-item-text" data-i18n="contact_social_label">სოციალური მედია</div>
+            <div class="social-links">
+              <a href="https://api.whatsapp.com/send?phone=995579996349&token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjEyNSJ9.eyJleHAiOjE3NzU3NDkyOTgsInBob25lIjoiKzk5NTU3OTk5NjM0OSIsInRleHQiOiIiLCJhcHAiOiJpbnN0YWdyYW0ifQ.Pz5vKlOvuU72nIQmfO8BdfcCgdlyePPWxYYDZ5-IMsYqKGudmB2Tw_nEhDIX6ASQ4YzS48yhGTci6_y6Me6yZQ&utm_campaign=wa_phone_number_xma&source_surface=45" target="_blank" class="social-btn whatsapp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+              </a>
+              <a href="https://www.facebook.com/pinkstudiotbilisi/" target="_blank" class="social-btn facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Facebook
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <iframe
+          class="map-embed"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2979.132!2d44.7949018!3d41.7200341!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440d995aa51907%3A0xd79444a00c908529!2sPink%20Studio!5e0!3m2!1ska!2sge!4v1712593200000"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Pink Studio Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ BOOKING CTA -->
+<section id="booking">
+  <div class="container">
+    <h2 class="reveal" data-i18n="book_title">მზადა ხართ <em style="font-style:italic;">დაჯავშნისთვის?</em></h2>
+    <p class="reveal" data-i18n="book_sub">დააჭირეთ ღილაკს — პასუხს დაუყოვნებლივ გაგცემთ!</p>
+    <a href="tel:+995579996349" class="booking-phone-btn reveal" id="callBtn">
+      <div class="phone-pulse">📞</div>
+      <span>+995 579 996 349</span>
+    </a>
+    <p class="booking-hint reveal" data-i18n="book_hint">👆 დააჭირეთ ნომერს — პირდაპირ დაგვირეკავთ</p>
+  </div>
+</section>
+
+<!-- ════════════════ 3D SCENE -->
+<section id="three-scene">
+  <div class="container">
+    <h2 class="reveal" data-i18n="magic_title">Pink Studio-ს <em style="color:var(--pink-deep);">მაგია</em> ✨</h2>
+    <p class="reveal" style="margin-bottom:30px;" data-i18n="magic_sub">ცოტა ბრწყინვალება, სპეციალურად შენთვის ✨</p>
+  </div>
+  <canvas id="canvas3d"></canvas>
+</section>
+
+<!-- ════════════════ FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">
+      <img src="images/pinkstudio.jpg" alt="Pink Studio" />
+      <span>Pink Studio</span>
+    </div>
+    <p>
+      <span data-i18n="footer_addr">ჩუბინაშვილი 81, თბილისი, საქართველო</span><br/>
+      <a href="tel:+995579996349">+995 579 996 349</a> •
+      <a href="https://www.facebook.com/pinkstudiotbilisi/" target="_blank">Facebook</a> •
+      <a href="https://api.whatsapp.com/send?phone=995579996349" target="_blank">WhatsApp</a>
+    </p>
+    <p style="margin-top:20px; font-size:0.75rem; opacity:0.45;">© 2024 Pink Studio Tbilisi.</p>
+  </div>
+</footer>
+
+<script>
+// ══════════ TRANSLATIONS
+const i18n = {
+  ka: {
+    chooseLabel: "ენარჩევი / Language:",
+    nav_services: "სერვისები",
+    nav_gallery: "გალერეა",
+    nav_contact: "კონტაქტი",
+    nav_book: "📞 დაჯავშნა",
+    hero_tag: "თბილისის პრემიუმ სილამაზის სტუდია",
+    hero_sub: "ნეილ არტი, წარბები და წამწამები — სიზუსტითა და სიყვარულით.<br/>ჩუბინაშვილი 81, თბილისი.",
+    hero_btn1: "სერვისები",
+    hero_btn2: "დაგვიკავშირდით",
+    scroll: "ქვევით",
+    services_label: "ჩვენი სერვისები",
+    services_title: "რას <em>ვთავაზობთ</em>",
+    tab_nails: "💅 ფრჩხილები",
+    tab_brows: "✦ წარბები",
+    tab_lashes: "✦ წამწამები",
+    nails_title: "💅 ფრჩხილების სერვისები",
+    brows_title: "✦ წარბების სერვისები",
+    lashes_title: "✦ წამწამების სერვისები",
+    svc_manicure: "მანიკური",
+    svc_manicure_gel: "მანიკური + ჟელე",
+    svc_manicure_male: "მამაკაცის მანიკური",
+    svc_strengthen: "გამაგრება",
+    svc_removal_our: "ჩვენი ჟელეს მოხსნა",
+    free: "უფასო",
+    svc_removal: "მოხსნა",
+    svc_removal_hard: "რთული მოხსნა",
+    svc_ext_gel: "ნარჩენი + ჟელე",
+    svc_ext_gel_max: "ნარჩენი + ჟელე (Max)",
+    svc_pedicure: "პედიკური",
+    svc_pedi_fingers: "პედიკური (მხოლოდ თითები)",
+    svc_pedi_male: "მამაკაცის პედიკური",
+    svc_pedi_gel: "პედიკური + ჟელე",
+    svc_pedi_fin_gel: "პედიკური (თითები) + ჟელე",
+    svc_design: "1 ფრჩხილის დიზაინი",
+    svc_repair: "1 ფრჩხილის შეკეთება",
+    svc_correction: "ნარჩენის კორექცია",
+    svc_threading: "კორექცია (ძაფი)",
+    svc_color_corr: "შეღებვა + კორექცია",
+    svc_lam_corr: "ლამინაცია + კორექცია",
+    svc_lam_col_corr: "ლამინაცია + შეღებვა + კორექცია",
+    svc_zone: "სახის 1 ზონა (ძაფი)",
+    svc_lash_lam: "ლამინაცია",
+    svc_lash_lam_col: "ლამინაცია + შეღებვა",
+    svc_lash_col: "შეღებვა",
+    about_label: "რატომ ჩვენ",
+    about_title: "სილამაზე <em>სიყვარულით</em>",
+    feat1_title: "პრემიუმ ხარისხი",
+    feat1_desc: "ვიყენებთ მხოლოდ პროფესიონალურ პროდუქტებს გრძელვადიანი შედეგისთვის.",
+    feat2_title: "გამოცდილი ოსტატები",
+    feat2_desc: "ჩვენი გუნდი სიყვარულითა და სიზუსტით მიუდგება თითოეულ სერვისს.",
+    feat3_title: "მოდუნებული გარემო",
+    feat3_desc: "სტუდია შექმნილია ისე, რომ სახლივით კომფორტულად გრძნობდეთ თავს.",
+    feat4_title: "ცენტრალური ადგილი",
+    feat4_desc: "ჩუბინაშვილი 81 — თბილისის გულში, ადვილად საპოვნელი.",
+    gallery_label: "ჩვენი სამუშაო",
+    gallery_title: "გალერეა <em>ჰაილაითები</em>",
+    contact_label: "გვიპოვე",
+    contact_title: "მოგვინახულე <em>Pink Studio-ში</em>",
+    contact_h3: "დაგვიკავშირდი",
+    contact_addr_label: "მისამართი",
+    contact_addr_val: "ჩუბინაშვილი 81, თბილისი, საქართველო",
+    contact_phone_label: "ტელეფონი — დააჭირეთ დასარეკად",
+    contact_social_label: "სოციალური მედია",
+    book_title: "მზადა ხართ <em style='font-style:italic;'>დაჯავშნისთვის?</em>",
+    book_sub: "დააჭირეთ ღილაკს — პასუხს დაუყოვნებლივ გაგცემთ!",
+    book_hint: "👆 დააჭირეთ ნომერს — პირდაპირ დაგვირეკავთ",
+    magic_title: "Pink Studio-ს <em style='color:var(--pink-deep);'>მაგია</em> ✨",
+    magic_sub: "ცოტა ბრწყინვალება, სპეციალურად შენთვის ✨",
+    footer_addr: "ჩუბინაშვილი 81, თბილისი, საქართველო",
+  },
+  en: {
+    chooseLabel: "Choose Language:",
+    nav_services: "Services",
+    nav_gallery: "Gallery",
+    nav_contact: "Contact",
+    nav_book: "📞 Book Now",
+    hero_tag: "Tbilisi's Premium Beauty Studio",
+    hero_sub: "Nail art, brow styling & lash treatments — crafted with precision and love.<br/>Chubinashvili 81, Tbilisi.",
+    hero_btn1: "Our Services",
+    hero_btn2: "Call Us",
+    scroll: "Scroll",
+    services_label: "Our Services",
+    services_title: "What We <em>Offer</em>",
+    tab_nails: "💅 Nails",
+    tab_brows: "✦ Brows",
+    tab_lashes: "✦ Lashes",
+    nails_title: "💅 Nail Services",
+    brows_title: "✦ Brow Services",
+    lashes_title: "✦ Lash Services",
+    svc_manicure: "Manicure",
+    svc_manicure_gel: "Manicure + Gel Polish",
+    svc_manicure_male: "Male Manicure",
+    svc_strengthen: "Strengthening",
+    svc_removal_our: "Our Gel Removal",
+    free: "Free",
+    svc_removal: "Removal",
+    svc_removal_hard: "Difficult Removal",
+    svc_ext_gel: "Extension + Gel Polish",
+    svc_ext_gel_max: "Extension + Gel Polish (Max Size)",
+    svc_pedicure: "Pedicure",
+    svc_pedi_fingers: "Pedicure (Only Fingers)",
+    svc_pedi_male: "Male Pedicure",
+    svc_pedi_gel: "Pedicure + Gel Polish",
+    svc_pedi_fin_gel: "Pedicure (Fingers) + Gel Polish",
+    svc_design: "1 Finger Design",
+    svc_repair: "Repair of 1 Nail",
+    svc_correction: "Extension Correction",
+    svc_threading: "Correction (Threading)",
+    svc_color_corr: "Coloring + Correction",
+    svc_lam_corr: "Lamination + Correction",
+    svc_lam_col_corr: "Lamination + Coloring + Correction",
+    svc_zone: "1 Face Zone Threading",
+    svc_lash_lam: "Lamination",
+    svc_lash_lam_col: "Lamination + Coloring",
+    svc_lash_col: "Coloring",
+    about_label: "Why Choose Us",
+    about_title: "Beauty with <em>Care</em>",
+    feat1_title: "Premium Quality",
+    feat1_desc: "We use only professional-grade products to ensure lasting, beautiful results.",
+    feat2_title: "Expert Artists",
+    feat2_desc: "Our skilled team brings passion and precision to every nail, brow and lash.",
+    feat3_title: "Relaxing Atmosphere",
+    feat3_desc: "Enjoy a calm, elegant studio environment designed to make you feel at home.",
+    feat4_title: "Central Location",
+    feat4_desc: "Chubinashvili 81 — in the heart of Tbilisi, easy to find.",
+    gallery_label: "Our Work",
+    gallery_title: "Gallery <em>Highlights</em>",
+    contact_label: "Find Us",
+    contact_title: "Visit <em>Pink Studio</em>",
+    contact_h3: "Get in Touch",
+    contact_addr_label: "Address",
+    contact_addr_val: "Chubinashvili 81, Tbilisi, Georgia",
+    contact_phone_label: "Phone — Tap to Call",
+    contact_social_label: "Social Media",
+    book_title: "Ready to <em style='font-style:italic;'>Book?</em>",
+    book_sub: "Tap the button below and we'll answer right away!",
+    book_hint: "👆 Tap the number — calls us directly",
+    magic_title: "Experience the <em style='color:var(--pink-deep);'>Pink Studio</em> Magic ✨",
+    magic_sub: "A little sparkle, just for you ✨",
+    footer_addr: "Chubinashvili 81, Tbilisi, Georgia",
+  },
+  ru: {
+    chooseLabel: "Выберите язык:",
+    nav_services: "Услуги",
+    nav_gallery: "Галерея",
+    nav_contact: "Контакт",
+    nav_book: "📞 Запись",
+    hero_tag: "Премиальная студия красоты Тбилиси",
+    hero_sub: "Ногти, оформление бровей и ресниц — с точностью и любовью.<br/>Чубинашвили 81, Тбилиси.",
+    hero_btn1: "Наши услуги",
+    hero_btn2: "Позвонить нам",
+    scroll: "Вниз",
+    services_label: "Наши услуги",
+    services_title: "Что мы <em>предлагаем</em>",
+    tab_nails: "💅 Ногти",
+    tab_brows: "✦ Брови",
+    tab_lashes: "✦ Ресницы",
+    nails_title: "💅 Услуги для ногтей",
+    brows_title: "✦ Услуги для бровей",
+    lashes_title: "✦ Услуги для ресниц",
+    svc_manicure: "Маникюр",
+    svc_manicure_gel: "Маникюр + гель-лак",
+    svc_manicure_male: "Мужской маникюр",
+    svc_strengthen: "Укрепление",
+    svc_removal_our: "Снятие нашего геля",
+    free: "Бесплатно",
+    svc_removal: "Снятие",
+    svc_removal_hard: "Сложное снятие",
+    svc_ext_gel: "Наращивание + гель-лак",
+    svc_ext_gel_max: "Наращивание + гель-лак (Max)",
+    svc_pedicure: "Педикюр",
+    svc_pedi_fingers: "Педикюр (только пальцы)",
+    svc_pedi_male: "Мужской педикюр",
+    svc_pedi_gel: "Педикюр + гель-лак",
+    svc_pedi_fin_gel: "Педикюр (пальцы) + гель-лак",
+    svc_design: "Дизайн 1 ногтя",
+    svc_repair: "Ремонт 1 ногтя",
+    svc_correction: "Коррекция наращивания",
+    svc_threading: "Коррекция (нить)",
+    svc_color_corr: "Окрашивание + коррекция",
+    svc_lam_corr: "Ламинирование + коррекция",
+    svc_lam_col_corr: "Ламинирование + окрашивание + коррекция",
+    svc_zone: "1 зона лица (нить)",
+    svc_lash_lam: "Ламинирование",
+    svc_lash_lam_col: "Ламинирование + окрашивание",
+    svc_lash_col: "Окрашивание",
+    about_label: "Почему мы",
+    about_title: "Красота с <em>заботой</em>",
+    feat1_title: "Премиум качество",
+    feat1_desc: "Используем только профессиональные продукты для долговременного результата.",
+    feat2_title: "Опытные мастера",
+    feat2_desc: "Наша команда с любовью и точностью подходит к каждой услуге.",
+    feat3_title: "Расслабляющая атмосфера",
+    feat3_desc: "Студия создана так, чтобы вы чувствовали себя как дома.",
+    feat4_title: "Центральное расположение",
+    feat4_desc: "Чубинашвили 81 — в самом сердце Тбилиси, легко найти.",
+    gallery_label: "Наши работы",
+    gallery_title: "Галерея <em>лучшего</em>",
+    contact_label: "Найдите нас",
+    contact_title: "Посетите <em>Pink Studio</em>",
+    contact_h3: "Свяжитесь с нами",
+    contact_addr_label: "Адрес",
+    contact_addr_val: "Чубинашвили 81, Тбилиси, Грузия",
+    contact_phone_label: "Телефон — нажмите для звонка",
+    contact_social_label: "Социальные сети",
+    book_title: "Готовы <em style='font-style:italic;'>записаться?</em>",
+    book_sub: "Нажмите кнопку ниже — мы ответим немедленно!",
+    book_hint: "👆 Нажмите на номер — сразу позвоните нам",
+    magic_title: "Магия <em style='color:var(--pink-deep);'>Pink Studio</em> ✨",
+    magic_sub: "Немного блеска специально для вас ✨",
+    footer_addr: "Чубинашвили 81, Тбилиси, Грузия",
+  }
+};
+
+let currentLang = 'ka';
+
+function applyLang(lang) {
+  currentLang = lang;
+  const t = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) {
+      el.innerHTML = t[key];
+    }
+  });
+  // active button
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  // html lang attr
+  document.documentElement.lang = lang === 'ka' ? 'ka' : lang === 'ru' ? 'ru' : 'en';
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+
+// ══════════ CURSOR GLOW
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+// ══════════ NAVBAR SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ══════════ HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link, .mobile-menu .btn-primary').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// ══════════ SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+// ══════════ TABS
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-content-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ══════════ THREE.JS 3D SCENE
+(function() {
+  const canvas = document.getElementById('canvas3d');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, canvas.offsetWidth / canvas.offsetHeight, 0.1, 100);
+  camera.position.set(0, 0, 14);
+  scene.add(new THREE.AmbientLight(0xffeef6, 0.7));
+  const dLight = new THREE.DirectionalLight(0xf78fb3, 1.2);
+  dLight.position.set(5, 8, 5); scene.add(dLight);
+  const dLight2 = new THREE.DirectionalLight(0xffd6e7, 0.6);
+  dLight2.position.set(-5, -3, 3); scene.add(dLight2);
+  const shapes = [];
+  const geometries = [
+    new THREE.OctahedronGeometry(0.7,0), new THREE.TetrahedronGeometry(0.7,0),
+    new THREE.IcosahedronGeometry(0.55,0), new THREE.BoxGeometry(0.8,0.8,0.8),
+    new THREE.OctahedronGeometry(0.5,0),
+  ];
+  const pinkColors = [0xf78fb3,0xe0638a,0xffb3d1,0xc94a70,0xffd6e7];
+  for (let i = 0; i < 18; i++) {
+    const geo = geometries[i % geometries.length];
+    const mat = new THREE.MeshPhongMaterial({ color: pinkColors[i%pinkColors.length], shininess: 120, specular: 0xffffff, transparent: true, opacity: 0.85 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set((Math.random()-0.5)*20, (Math.random()-0.5)*10, (Math.random()-0.5)*4);
+    mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, Math.random()*Math.PI);
+    mesh.scale.setScalar(0.5 + Math.random()*0.8);
+    scene.add(mesh);
+    shapes.push({ mesh, rotSpeed: { x: (Math.random()-0.5)*0.012, y: (Math.random()-0.5)*0.014 }, floatSpeed: 0.4+Math.random()*0.6, floatAmp: 0.3+Math.random()*0.4, originY: mesh.position.y, phase: Math.random()*Math.PI*2 });
+  }
+  const pGeo = new THREE.BufferGeometry();
+  const pPos = new Float32Array(200*3);
+  for (let i=0;i<200*3;i++) pPos[i]=(Math.random()-0.5)*22;
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+  const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xf78fb3, size: 0.06, transparent: true, opacity: 0.7 }));
+  scene.add(particles);
+  let mouse = { x:0, y:0 };
+  window.addEventListener('mousemove', e => { mouse.x=(e.clientX/window.innerWidth-0.5)*2; mouse.y=-(e.clientY/window.innerHeight-0.5)*2; });
+  window.addEventListener('resize', () => { const w=canvas.offsetWidth,h=canvas.offsetHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); });
+  let t=0;
+  function animate() {
+    requestAnimationFrame(animate); t+=0.016;
+    shapes.forEach(s => { s.mesh.rotation.x+=s.rotSpeed.x; s.mesh.rotation.y+=s.rotSpeed.y; s.mesh.position.y=s.originY+Math.sin(t*s.floatSpeed+s.phase)*s.floatAmp; });
+    particles.rotation.y+=0.0006; particles.rotation.x+=0.0002;
+    camera.position.x+=(mouse.x*1.5-camera.position.x)*0.04;
+    camera.position.y+=(mouse.y*0.8-camera.position.y)*0.04;
+    camera.lookAt(scene.position);
+    renderer.render(scene,camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
